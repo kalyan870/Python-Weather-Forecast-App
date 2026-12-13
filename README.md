@@ -1,50 +1,44 @@
-# Skyline Weather
+# Skyline — Live Forecast
 
-> A responsive weather dashboard for live conditions, air quality, hourly planning, and a seven-day outlook.
+<p align="center"><strong>A responsive weather dashboard for current conditions, air quality, hourly planning and a seven-day outlook.</strong></p>
 
-![Skyline Weather data-flow diagram](docs/images/skyline-architecture.svg)
+[![GitHub repository](https://img.shields.io/badge/GitHub-Python--Weather--Forecast--App-181717?style=flat-square&logo=github)](https://github.com/kalyan870/Python-Weather-Forecast-App) [![Primary language](https://img.shields.io/badge/Primary%20language-JavaScript-2563eb?style=flat-square)](https://github.com/kalyan870/Python-Weather-Forecast-App)
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-f1c40f?style=flat-square&logo=javascript&logoColor=222)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![Data](https://img.shields.io/badge/Data-Open--Meteo-247ba0?style=flat-square)](https://open-meteo.com/) [![License](https://img.shields.io/badge/License-MIT-3a7d44?style=flat-square)](LICENSE)
+**Existing hosted link:** [Hugging Face Space](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast). Its deployment may still show the previous build until separately updated.
 
-## What you can do
+## What it does
 
-- Search places worldwide or request browser location.
-- Review current temperature, feels-like temperature, humidity, wind, UV, and the day's high and low.
-- Scan the next 24 hours and seven days, including precipitation chances.
-- See modelled air-quality readings when the separate feed is available.
-- Save up to six places on this device, change units and theme, copy or speak a forecast summary.
-- Check forecast conditions for a selected time as a planning aid.
+- Searches worldwide locations or requests browser geolocation.
+- Shows current conditions, apparent temperature, humidity, wind and the day's UV maximum.
+- Renders the next 24 hours and a seven-day forecast, including precipitation chance.
+- Adds air-quality estimates when that feed is available.
+- Saves favourite places locally, changes temperature units, and supports share and speech features.
+- Checks forecast conditions for a chosen time as a planning hint, not a safety guarantee.
 
-## Run it locally
+## Data and implementation
 
-The app is a static HTML, CSS, and JavaScript project. No account, build step, API key, or package installation is needed.
+Uses the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api), [Forecast API](https://open-meteo.com/en/docs) and [Air Quality API](https://open-meteo.com/en/docs/air-quality-api). Weather comes from numerical weather models; this application does not train or claim to use an AI prediction model. Browser API requests require no embedded API key.
+
+Search terms and forecast requests are sent to Open-Meteo. Favourite places and interface preferences stay in this browser's local storage. No account or application server is included.
+
+## Run locally
+
+Requires Python 3 or Node.js for a static server. From the repository root:
 
 ```bash
 python -m http.server 4174
 ```
 
-Open <http://localhost:4174>. Browser geolocation requires permission; localhost is accepted as a secure context. You can also run `npx serve .` if Node.js is installed.
+Open <http://localhost:4174>. Browser geolocation needs permission; localhost is supported as a secure context.
 
-## Data and architecture
+## Project files
 
-Skyline calls the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) to resolve a place, the [Forecast API](https://open-meteo.com/en/docs) for weather, and the [Air Quality API](https://open-meteo.com/en/docs/air-quality-api) for estimated air-quality values. The application does not train or claim to use an AI weather model: forecasts come from upstream numerical weather models.
+- `index.html` — accessible page structure and content
+- `style.css` — responsive light and dark interface
+- `script.js` — geocoding, forecast requests, rendering, saved places and planning helper
+- `SECURITY.md` — security reporting guidance
+- [Architecture notes](docs/architecture.md) · [Architecture diagram (SVG)](docs/images/python-weather-forecast-app-architecture.svg)
 
-Search text, coordinates, and forecast requests go to Open-Meteo. Saved places, display units, and theme are stored in this browser's local storage. There is no app server, user account, analytics service, or database in this repository. See the [architecture notes](docs/architecture.md) for the request and privacy boundaries.
+## Boundaries
 
-## Project layout
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | Accessible page content and controls |
-| `style.css`, `finish.css` | Responsive design, themes, focus states, and reduced motion |
-| `script.js` | Place search, API requests, rendering, saved places, and planner |
-| `docs/architecture.md` | Data flow, privacy boundaries, and failure states |
-| `SECURITY.md` | How to report a security issue |
-
-## Important limits
-
-Forecasts and air-quality values vary by model, time, location, and data availability. Air quality is a model estimate and can differ from local monitors. The planner is not an alert system and should not be used for emergency, severe-weather, route-safety, or medical decisions; consult local official guidance. Keep Open-Meteo attribution when redistributing the app.
-
-## Existing hosted link
-
-The repository's earlier [Hugging Face Space](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast) may still serve a previous build. This repository update does not deploy or change that hosted service.
+Weather and air-quality values depend on upstream model availability and location resolution. Do not rely on the planning helper for emergencies, severe weather or route safety; consult local official alerts. Open-Meteo provides the forecast and air-quality data; retain appropriate attribution when redistributing this app.

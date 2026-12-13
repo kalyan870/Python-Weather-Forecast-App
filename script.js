@@ -160,9 +160,5 @@ $('plannerForm').addEventListener('submit',(event)=>{
 });
 
 renderFavorites();
-document.querySelectorAll('[data-place]').forEach(button=>button.addEventListener('click',()=>{
-  $('placeInput').value=button.dataset.place;
-  $('searchForm').requestSubmit();
-}));
 const initial = new URLSearchParams(location.search).get('place');
 if (initial) { $('placeInput').value=initial; searchPlace(initial).then(loadPlace).catch(error=>{showMessage(error.message);setLoading(false);}); }
