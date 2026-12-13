@@ -1,38 +1,44 @@
-# Weather Forecast App
+# Skyline — Live Forecast
 
-[![GitHub repository](https://img.shields.io/badge/GitHub-kalyan870%2FPython-Weather-Forecast-App-181717?style=flat-square&logo=github)](https://github.com/kalyan870/Python-Weather-Forecast-App) [![Primary language](https://img.shields.io/badge/Primary%20language--2563eb?style=flat-square)](https://github.com/kalyan870/Python-Weather-Forecast-App) [![Hosted preview](https://img.shields.io/badge/Hosted%20preview-Open-2ea44f?style=flat-square)](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast)
+<p align="center"><strong>A responsive weather dashboard for current conditions, air quality, hourly planning and a seven-day outlook.</strong></p>
 
-<p align="center"><strong>A weather forecast project showcase for current conditions such as temperature, humidity, wind, and weather status.</strong></p>
-**Live link:** [https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast)
+[![GitHub repository](https://img.shields.io/badge/GitHub-Python--Weather--Forecast--App-181717?style=flat-square&logo=github)](https://github.com/kalyan870/Python-Weather-Forecast-App) [![Primary language](https://img.shields.io/badge/Primary%20language-JavaScript-2563eb?style=flat-square)](https://github.com/kalyan870/Python-Weather-Forecast-App)
 
-## Project overview
+**Existing hosted link:** [Hugging Face Space](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast). Its deployment may still show the previous build until separately updated.
 
-The project notes describe a Python command-line forecast app using a weather API. The repository currently contains README and presentation images, but no Python source, dependency list, or environment example. It cannot be run locally from this repository yet.
+## What it does
 
-## Intended data flow
+- Searches worldwide locations or requests browser geolocation.
+- Shows current conditions, apparent temperature, humidity, wind and the day's UV maximum.
+- Renders the next 24 hours and a seven-day forecast, including precipitation chance.
+- Adds air-quality estimates when that feed is available.
+- Saves favourite places locally, changes temperature units, and supports share and speech features.
+- Checks forecast conditions for a chosen time as a planning hint, not a safety guarantee.
 
-```mermaid
-flowchart LR
-  U[User enters a location] --> C[Python CLI — planned]
-  C --> W[Weather API — planned]
-  W --> C --> O[Readable forecast — planned]
+## Data and implementation
+
+Uses the [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api), [Forecast API](https://open-meteo.com/en/docs) and [Air Quality API](https://open-meteo.com/en/docs/air-quality-api). Weather comes from numerical weather models; this application does not train or claim to use an AI prediction model. Browser API requests require no embedded API key.
+
+Search terms and forecast requests are sent to Open-Meteo. Favourite places and interface preferences stay in this browser's local storage. No account or application server is included.
+
+## Run locally
+
+Requires Python 3 or Node.js for a static server. From the repository root:
+
+```bash
+python -m http.server 4174
 ```
 
-This is a conceptual flow based on the project description, not a verified implementation diagram.
+Open <http://localhost:4174>. Browser geolocation needs permission; localhost is supported as a secure context.
 
-## Project visuals
+## Project files
 
-![Weather forecast architecture](RAG%20FOR%20PYTHON%20WEATHER%20APP.png)
+- `index.html` — accessible page structure and content
+- `style.css` — responsive light and dark interface
+- `script.js` — geocoding, forecast requests, rendering, saved places and planning helper
+- `SECURITY.md` — security reporting guidance
+- [Architecture notes](docs/architecture.md) · [Architecture diagram (SVG)](docs/images/python-weather-forecast-app-architecture.svg)
 
-![Hosted weather forecast capture](huggingface.co_spaces_saragadamkalyan_weather-live-forecast.png)
+## Boundaries
 
-## Make it runnable
-
-Add the CLI source, API-provider instructions, dependency file, and a `.env.example` that contains variable names only. Keep the provider key out of Git. Include sample output and note API quotas and forecast limitations.
-
-## Architecture
-
-
-![Python-Weather-Forecast-App architecture map](docs/images/python-weather-forecast-app-architecture.png)
-
-[Architecture notes](docs/architecture.md) · [Editable SVG](docs/images/python-weather-forecast-app-architecture.svg)
+Weather and air-quality values depend on upstream model availability and location resolution. Do not rely on the planning helper for emergencies, severe weather or route safety; consult local official alerts. Open-Meteo provides the forecast and air-quality data; retain appropriate attribution when redistributing this app.

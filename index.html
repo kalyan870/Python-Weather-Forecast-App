@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Live weather, air-quality and forecast dashboard powered by Open-Meteo.">
+  <title>Skyline — Live Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Skyline home"><span class="brand-mark">☼</span><span>skyline<span class="brand-dot">.</span></span></a>
+      <div class="top-actions">
+        <span class="updated" id="updatedAt">Weather that keeps up</span>
+        <button class="icon-button" id="unitToggle" type="button" aria-label="Switch temperature units">°C</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme">◐</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> WEATHER, IN CONTEXT</p>
+          <h1>Make room for<br><em>the outdoors.</em></h1>
+          <p class="hero-subtitle">A calmer, clearer look at the weather around you.</p>
+        </div>
+        <form class="search" id="searchForm">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="placeInput">Search city or place</label>
+          <input id="placeInput" type="search" placeholder="Search a city or place" autocomplete="off" required>
+          <button class="search-submit" type="submit" aria-label="Search">→</button>
+        </form>
+        <button class="location-link" id="useLocation" type="button">◎ Use my location</button>
+        <div class="search-message" id="searchMessage" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="weather-layout" aria-live="polite">
+        <article class="current-card panel" id="currentCard" aria-label="Current weather">
+          <div class="current-top"><div><p class="eyebrow">CURRENT CONDITIONS</p><h2 id="placeName">Choose a place</h2><p id="placeMeta" class="muted">Your forecast will appear here</p></div><div class="weather-symbol" id="currentSymbol" aria-hidden="true">☀</div></div>
+          <div class="temperature-row"><div class="temperature" id="currentTemp">--°</div><div class="condition-block"><strong id="conditionText">Waiting for a location</strong><span id="feelsLike">Feels like --°</span></div></div>
+          <div class="current-details">
+            <div><span class="detail-icon">↗</span><span class="detail-label">High / Low</span><strong id="highLow">--° / --°</strong></div>
+            <div><span class="detail-icon">◌</span><span class="detail-label">Humidity</span><strong id="humidity">--%</strong></div>
+            <div><span class="detail-icon">≈</span><span class="detail-label">Wind</span><strong id="wind">-- km/h</strong></div>
+            <div><span class="detail-icon">☼</span><span class="detail-label">UV peak</span><strong id="uv">--</strong></div>
+          </div>
+          <div class="card-actions"><button class="text-button" id="shareButton" type="button">↗ Share weather</button><button class="text-button" id="voiceButton" type="button">◖ Listen</button><button class="text-button" id="favoriteButton" type="button">＋ Save place</button></div>
+        </article>
+
+        <aside class="side-column">
+          <article class="air-card panel">
+            <div class="section-heading"><div><p class="eyebrow">THE AIR AROUND YOU</p><h2>Air quality</h2></div><span class="air-icon">◉</span></div>
+            <div class="air-reading"><strong id="aqiValue">--</strong><span id="aqiLabel">Waiting</span></div>
+            <div class="meter"><span id="aqiMeter"></span></div>
+            <p class="air-note" id="pmNote">Air-quality data will appear with the forecast.</p>
+            <p class="tiny-note">Model estimate; local monitors may differ.</p>
+          </article>
+          <article class="favorites-card panel">
+            <div class="section-heading"><div><p class="eyebrow">YOUR SHORTLIST</p><h2>Saved places</h2></div><span class="bookmark-icon">☆</span></div>
+            <div id="favoritesList" class="favorites-list"><p class="muted">Save a place for one-tap forecasts.</p></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="forecast-section panel">
+        <div class="section-heading forecast-heading"><div><p class="eyebrow">PLAN THE NEXT HOURS</p><h2>Today, hour by hour</h2></div><span class="section-hint">Temperature · rain chance</span></div>
+        <div id="hourlyForecast" class="hourly-strip"><div class="empty-state">Search a place to load the hourly forecast.</div></div>
+      </section>
+
+      <section class="forecast-section panel">
+        <div class="section-heading forecast-heading"><div><p class="eyebrow">A LITTLE FURTHER OUT</p><h2>7-day outlook</h2></div><span class="section-hint">Daily high · low · rain chance</span></div>
+        <div id="dailyForecast" class="daily-list"><div class="empty-state">Your week appears after a place is selected.</div></div>
+      </section>
+
+      <section class="planner panel">
+        <div class="planner-copy"><p class="eyebrow">A QUICK PLAN</p><h2>Thinking of heading out?</h2><p class="muted">Check the forecast near the time you plan to leave.</p></div>
+        <form class="planner-form" id="plannerForm"><label for="visitDate">Date</label><input id="visitDate" type="date" required><label for="visitTime">Time</label><input id="visitTime" type="time" required><button type="submit">Check conditions <span>→</span></button></form>
+        <p id="planResult" class="plan-result" role="status" aria-live="polite">Choose a date and time after loading a forecast.</p>
+      </section>
+
+      <footer class="footer"><span>Forecasts provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span>Built by Saragadam Kalyan · Forecasts are guidance, not a safety guarantee.</span></footer>
+    </main>
+    <div id="loadingOverlay" class="loading-overlay hidden" role="status"><div class="loader"></div><span>Finding your forecast…</span></div>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
