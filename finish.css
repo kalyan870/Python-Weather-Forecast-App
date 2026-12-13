@@ -1,0 +1,11 @@
+/* Product polish: quick-start states, visible controls and reduced-motion support. */
+.hero { padding-bottom: 18px; }
+.quick-locations { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:2px 0 0; }
+.quick-locations > span { margin-right:3px; color:var(--muted); font-size:11px; font-weight:700; }
+.quick-locations button { border:1px solid var(--line); border-radius:999px; padding:7px 11px; background:rgba(255,255,255,.78); color:#365c4b; font-size:11px; font-weight:650; transition:background .18s ease, transform .18s ease, border-color .18s ease; }
+.quick-locations button:hover { border-color:#a9c88e; background:#eff6e2; transform:translateY(-1px); }
+.quick-locations button:active { transform:translateY(0); }
+:where(a,button,input):focus-visible { outline:3px solid #e3ae55; outline-offset:3px; }
+.search-submit:disabled,.planner-form button:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:760px) { .hero { padding-bottom:17px; } .quick-locations { gap:6px; } .quick-locations button { padding:7px 9px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
