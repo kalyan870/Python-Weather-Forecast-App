@@ -1,5 +1,7 @@
 # Weather Forecast App
 
+[![GitHub repository](https://img.shields.io/badge/GitHub-kalyan870%2FPython-Weather-Forecast-App-181717?style=flat-square&logo=github)](https://github.com/kalyan870/Python-Weather-Forecast-App) [![Primary language](https://img.shields.io/badge/Primary%20language--2563eb?style=flat-square)](https://github.com/kalyan870/Python-Weather-Forecast-App) [![Hosted preview](https://img.shields.io/badge/Hosted%20preview-Open-2ea44f?style=flat-square)](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast)
+
 <p align="center"><strong>A weather forecast project showcase for current conditions such as temperature, humidity, wind, and weather status.</strong></p>
 **Live link:** [https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast](https://huggingface.co/spaces/saragadamkalyan/weather-live-forecast)
 
